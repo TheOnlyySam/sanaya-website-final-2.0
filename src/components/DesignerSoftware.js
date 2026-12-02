@@ -37,8 +37,8 @@ const products = {
   },
   sanpower: {
     name: "SanPower Designer",
-    version: "3.0.3",
-    installer: "https://github.com/TheOnlyySam/sanpower-releases/releases/download/v3.0.3/SAN-Power-Designer-Setup-3.0.3.exe",
+    version: "3.0.4",
+    installer: "https://github.com/TheOnlyySam/sanpower-releases/releases/download/v3.0.4/SAN-Power-Designer-Setup-3.0.4.exe",
     en: {
       headline: "Take low-voltage designs from loads to panel drawings.",
       description: "Build a power distribution model for a data centre or building, evaluate cables and protection, and prepare coordinated electrical schedules and reports.",
@@ -67,12 +67,14 @@ const labels = {
     portal: "Back to portal", download: "Download demo", facts: "Windows x64 · EXE installer · Works offline",
     demo: "Demo exports carry a trial watermark. Activate with the machine-specific code supplied by Sanaya.",
     manualUpdate: "If you use SanRack 1.6.3 or earlier, back up your projects and install 1.6.6 from this download once. Automatic updates resume from 1.6.4.",
+    manualPowerUpdate: "If you use SAN Power 3.0.3 or earlier, back up your projects and install 3.0.4 from this download once. Automatic updates resume from 3.0.4.",
     features: "What you can do", gallery: "Inside the software", datasheets: "Product datasheets", english: "English PDF", arabic: "Arabic PDF",
   },
   ar: {
     portal: "العودة إلى البوابة", download: "تحميل النسخة التجريبية", facts: "Windows x64 · مثبت EXE · يعمل دون اتصال",
     demo: "تتضمن مخرجات النسخة التجريبية علامة مائية. للتفعيل، استخدم رمز الجهاز الذي توفره السنايا.",
     manualUpdate: "إذا كنت تستخدم SanRack 1.6.3 أو إصدارًا أقدم، احتفظ بنسخة احتياطية من مشاريعك وثبّت 1.6.6 من هذا التنزيل مرة واحدة. ستعود التحديثات التلقائية بدءًا من 1.6.4.",
+    manualPowerUpdate: "إذا كنت تستخدم SAN Power 3.0.3 أو إصدارًا أقدم، احتفظ بنسخة احتياطية من مشاريعك وثبّت 3.0.4 من هذا التنزيل مرة واحدة. ستعود التحديثات التلقائية بدءًا من 3.0.4.",
     features: "إمكانيات البرنامج", gallery: "واجهات البرنامج", datasheets: "نشرات المنتج", english: "PDF بالإنجليزية", arabic: "PDF بالعربية",
   },
 };
@@ -105,6 +107,7 @@ export default function DesignerSoftware({ product }) {
             <p className="mt-4 text-sm font-semibold text-slate-200">{ui.facts}</p>
             <p className="mt-2 text-sm text-slate-300">{ui.demo}</p>
             {product === "sanrack" && <p className="mt-2 text-sm text-teal-200">{ui.manualUpdate}</p>}
+            {product === "sanpower" && <p className="mt-2 text-sm text-teal-200">{ui.manualPowerUpdate}</p>}
           </div>
           <img className="w-full rounded-xl border border-white/20" src={`/${product}-workspace.png`} alt={copy.shots[0]} />
         </section>

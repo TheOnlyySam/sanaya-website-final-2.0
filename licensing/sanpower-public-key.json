@@ -1,11 +1,11 @@
 {
-  "kid": "SPD-5829C708",
+  "kid": "SPD-61BFAEF9",
   "alg": "ES256",
   "product": "SAN Power Designer",
   "jwk": {
     "kty": "EC",
-    "x": "4iIEystE_YCxGPyWc97VPl5bks6lLDvaEZr8peS_b5M",
-    "y": "q6FWy5tjpdS4OWZ3jRSDAviK0PPyiawC4-zv41sbgjY",
+    "x": "g7kyFLXKmCy2NVA4qHawt6Ep77e5CgLfG6DmxAS9Tog",
+    "y": "THr9d6x2JEmzOqvrOz55fhKWf18V9RDSBXOwblo3lQw",
     "crv": "P-256"
   }
 }
