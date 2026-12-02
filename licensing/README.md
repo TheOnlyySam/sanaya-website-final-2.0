@@ -14,9 +14,9 @@ imports are transactional. Concurrent edits are rejected rather than overwritten
 
 Sign in with an existing admin account and load the production private signing
 key in Settings. That key is deliberately kept only in memory, never published
-or stored in browser storage. The supplied production public key remains unchanged
-so the issued keys work with the existing desktop verifier. Test builds and test
-private keys are excluded from Git and deployment.
+or stored in browser storage. SanRack now issues with `SRD-326E2130`; the
+updated desktop build accepts it and both previous SanRack public keys. Test
+builds and test private keys are excluded from Git and deployment.
 
 New licenses always use the existing SRD1 signature format with `t: perpetual`
 and `x: null`. They never expire. The CLI issuer also rejects expiry dates and
@@ -36,4 +36,4 @@ Validation: `node --test scripts/licensing.test.cjs` and `npm test -- --watchAll
 
 Apply `supabase/migrations/20261121_support_sanpower_licensing.sql` to the site's Supabase database before enabling SanPower issuance. It preserves existing records and admin policies and allows SanPower machine IDs and activation codes in the shared licence table. The portal has a separate page for each product and shares customer records between them.
 
-Load the matching private activation key in the selected product's Settings. The portal does not store private keys in Supabase. SanRack issues with SRD-9C8D91BF and can verify earlier SRD-1DDC4CBC keys. SanPower issues with SPD-04FFCB33 and needs its original activation private key. Customers' paid update coverage goes in **Paid updates through**. Use **Issue maintenance renewal** to extend coverage and send the resulting replacement code. The lifetime activation itself has no expiry.
+Load the matching private activation key in the selected product's Settings. The portal does not store private keys in Supabase. SanRack issues with SRD-326E2130 and can verify earlier SRD-9C8D91BF and SRD-1DDC4CBC keys. SanPower issues with SPD-04FFCB33 and needs its original activation private key. Customers' paid update coverage goes in **Paid updates through**. Use **Issue maintenance renewal** to extend coverage and send the resulting replacement code. The lifetime activation itself has no expiry. Publish the 1.6.4 installer before deploying the updated download link or issuing new SanRack licences.

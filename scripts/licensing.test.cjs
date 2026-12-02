@@ -41,6 +41,21 @@ test('issued activation keys are permanent, machine-bound and cryptographically 
   assert.equal((await m.run('verifyKey(tampered)')).ok, false);
 });
 
+test('SanRack manager verifies activation keys from both previous signing keys', async () => {
+  const oldPairs = await Promise.all([0, 1].map(() => webcrypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify'])));
+  const legacy = await Promise.all(oldPairs.map(async (pair, index) => ({
+    kid: `OLD-${index}`, jwk: await webcrypto.subtle.exportKey('jwk', pair.publicKey),
+  })));
+  const m = await manager(undefined, { legacy });
+  for (let index = 0; index < oldPairs.length; index++) {
+    const payload = { kid: legacy[index].kid, m: 'SR-1234-5678-ABCD-EF01', t: 'perpetual', x: null };
+    const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
+    const signature = Buffer.from(await webcrypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, oldPairs[index].privateKey, Buffer.from(body))).toString('base64url');
+    m.ctx.oldKey = `SRD1.${body}.${signature}`;
+    assert.equal((await m.run('verifyKey(oldKey)')).ok, true);
+  }
+});
+
 test('failed Supabase writes never add local records', async () => {
   const m = await manager();
   await assert.rejects(m.run(`save('clients', {name:'Buyer'})`), /Network unavailable/);

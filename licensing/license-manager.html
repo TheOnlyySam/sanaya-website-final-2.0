@@ -127,7 +127,7 @@ tr.sel{background:var(--soft)}
 <script>
 'use strict';
 /* ---------- product constants ---------- */
-const PRODUCT = { name: 'SanRack Designer', kid: 'SRD-1DDC4CBC', pub: { kty: 'EC', crv: 'P-256', x: 'yOGygj_5jDyKv2VV2HK2XEGCcfxBM5BHC1OWibMQc2g', y: 'MC4m8qh74-dTXu2Gnw4yFaEh3cpXCZSijEEERP2R6yk' } };
+const PRODUCT = { name: 'SanRack Designer', kid: 'SRD-326E2130', pub: { kty: 'EC', crv: 'P-256', x: '09qhuKC4BD49UPNLvLnoB80Vw7ZxzCCe-s97MHudD_w', y: 'XqlA9hIZiUyKM3AZ5CT2l1HnGZr2n74_hdVmELW7ppY' } };
 const EDITIONS = ['Pro', 'Standard', 'Enterprise', 'Education'];
 // Legacy keys can still be verified, but new issuance is always lifetime.
 const LEGACY_TYPES = { perpetual: 'Perpetual (one-time)', annual: 'Annual (12 months)', subscription: 'Subscription (custom end date)', trial: 'Extended trial (30 days)', nfr: 'Not for resale / partner' };
@@ -225,7 +225,8 @@ async function signPayload(p) { const b = b64u.enc(TE.encode(JSON.stringify(p)))
 async function verifyKey(key) {
   key = String(key || '').replace(/\s+/g, ''); const parts = key.split('.'); if (parts.length !== 3 || parts[0] !== keyPrefix) throw new Error(`Expected a ${PRODUCT.name} activation key starting with ${keyPrefix}.`);
   let p; try { p = JSON.parse(TD.decode(b64u.dec(parts[1]))); } catch (e) { throw new Error('The key is damaged.'); }
-  const verificationKey = p.kid === PRODUCT.kid ? PRODUCT.pub : (p.kid === PRODUCT.legacy?.kid ? PRODUCT.legacy.jwk : null);
+  const legacyKeys = Array.isArray(PRODUCT.legacy) ? PRODUCT.legacy : PRODUCT.legacy ? [PRODUCT.legacy] : [];
+  const verificationKey = p.kid === PRODUCT.kid ? PRODUCT.pub : legacyKeys.find(k => k.kid === p.kid)?.jwk;
   if (!verificationKey) return { p, ok: false };
   const pk = await crypto.subtle.importKey('jwk', verificationKey, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
   const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pk, b64u.dec(parts[2]), TE.encode(parts[1]));
@@ -395,7 +396,8 @@ async function verifyUI() {
 function backupJson() { return JSON.stringify({ product: PRODUCT.name, kid: PRODUCT.kid, exported: new Date().toISOString(), clients: S.clients, licences: S.licences }, null, 1); }
 async function restore(text) {
   const j = JSON.parse(text);
-  if ((j.kid !== PRODUCT.kid && j.kid !== PRODUCT.legacy?.kid) || !Array.isArray(j.licences) || !Array.isArray(j.clients)) throw new Error('Not a backup for this product.');
+  const acceptedIds = [PRODUCT.kid, ...(Array.isArray(PRODUCT.legacy) ? PRODUCT.legacy : PRODUCT.legacy ? [PRODUCT.legacy] : []).map(k => k.kid)];
+  if (!acceptedIds.includes(j.kid) || !Array.isArray(j.licences) || !Array.isArray(j.clients)) throw new Error('Not a backup for this product.');
   for (const l of j.licences) {
     const { p, ok } = await verifyKey(l.key);
     if (!ok || !MID_RE.test(p.m) || p.id !== l.licId || p.m !== l.machine || p.n !== l.name || p.t !== l.type || (p.x || '') !== (l.expires || '') || (p.baseVersion || null) !== (l.baseVersion || null) || (p.updatesUntil || null) !== (l.updatesUntil || null)) throw new Error('Backup contains an invalid or mismatched activation key.');

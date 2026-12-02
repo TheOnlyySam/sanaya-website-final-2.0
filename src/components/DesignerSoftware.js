@@ -12,8 +12,8 @@ export const designerSoftwareLinks = [
 const products = {
   sanrack: {
     name: "SanRack Designer",
-    version: "1.6.3",
-    installer: "https://github.com/TheOnlyySam/sanrack-releases/releases/download/v1.6.3/SanRack-Designer-Setup-1.6.3.exe",
+    version: "1.6.4",
+    installer: "https://github.com/TheOnlyySam/sanrack-releases/releases/download/v1.6.4/SanRack-Designer-Setup-1.6.4.exe",
     en: {
       headline: "Plan racks, rooms, and connections in one project.",
       description: "Design server rooms and data centre racks, map copper and fibre links, and turn the same model into drawings, schedules, and a bill of quantities.",

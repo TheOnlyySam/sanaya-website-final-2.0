@@ -1,11 +1,11 @@
 {
-  "kid": "SRD-9C8D91BF",
+  "kid": "SRD-326E2130",
   "alg": "ES256",
   "product": "SanRack Designer",
   "jwk": {
     "kty": "EC",
-    "x": "mFLl6ozdLnXlitwDQeOXhqroop08eI7Ugl8YY26Ybug",
-    "y": "pBddwPQtNgJY0g2vYgbjjEtA2sefoCt9E7z3RdEO9BM",
+    "x": "09qhuKC4BD49UPNLvLnoB80Vw7ZxzCCe-s97MHudD_w",
+    "y": "XqlA9hIZiUyKM3AZ5CT2l1HnGZr2n74_hdVmELW7ppY",
     "crv": "P-256"
   }
 }
