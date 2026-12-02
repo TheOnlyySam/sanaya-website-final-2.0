@@ -12,8 +12,8 @@ export const designerSoftwareLinks = [
 const products = {
   sanrack: {
     name: "SanRack Designer",
-    version: "1.6.4",
-    installer: "https://github.com/TheOnlyySam/sanrack-releases/releases/download/v1.6.4/SanRack-Designer-Setup-1.6.4.exe",
+    version: "1.6.5",
+    installer: "https://github.com/TheOnlyySam/sanrack-releases/releases/download/v1.6.5/SanRack-Designer-Setup-1.6.5.exe",
     en: {
       headline: "Plan racks, rooms, and connections in one project.",
       description: "Design server rooms and data centre racks, map copper and fibre links, and turn the same model into drawings, schedules, and a bill of quantities.",
@@ -66,13 +66,13 @@ const labels = {
   en: {
     portal: "Back to portal", download: "Download demo", facts: "Windows x64 · EXE installer · Works offline",
     demo: "Demo exports carry a trial watermark. Activate with the machine-specific code supplied by Sanaya.",
-    manualUpdate: "If you use SanRack 1.6.3 or earlier, back up your projects and install 1.6.4 from this download once. Automatic updates resume from 1.6.4.",
+    manualUpdate: "If you use SanRack 1.6.3 or earlier, back up your projects and install 1.6.5 from this download once. Automatic updates resume from 1.6.4.",
     features: "What you can do", gallery: "Inside the software", datasheets: "Product datasheets", english: "English PDF", arabic: "Arabic PDF",
   },
   ar: {
     portal: "العودة إلى البوابة", download: "تحميل النسخة التجريبية", facts: "Windows x64 · مثبت EXE · يعمل دون اتصال",
     demo: "تتضمن مخرجات النسخة التجريبية علامة مائية. للتفعيل، استخدم رمز الجهاز الذي توفره السنايا.",
-    manualUpdate: "إذا كنت تستخدم SanRack 1.6.3 أو إصدارًا أقدم، احتفظ بنسخة احتياطية من مشاريعك وثبّت 1.6.4 من هذا التنزيل مرة واحدة. ستعود التحديثات التلقائية بدءًا من 1.6.4.",
+    manualUpdate: "إذا كنت تستخدم SanRack 1.6.3 أو إصدارًا أقدم، احتفظ بنسخة احتياطية من مشاريعك وثبّت 1.6.5 من هذا التنزيل مرة واحدة. ستعود التحديثات التلقائية بدءًا من 1.6.4.",
     features: "إمكانيات البرنامج", gallery: "واجهات البرنامج", datasheets: "نشرات المنتج", english: "PDF بالإنجليزية", arabic: "PDF بالعربية",
   },
 };
