@@ -11,7 +11,7 @@ const config = {
 };
 const html = fs.readFileSync(path.join(__dirname, '../licensing/license-manager.html'), 'utf8');
 const products = [
-  { output: 'license-manager.html', key: 'public-key.json', name: 'SanRack Designer', version: '1.6.5', machinePrefix: 'SR', keyPrefix: 'SRD1', legacy: [require('../licensing/sanrack-previous-public-key.json'), require('../licensing/sanrack-legacy-public-key.json')] },
+  { output: 'license-manager.html', key: 'public-key.json', name: 'SanRack Designer', version: '1.6.6', machinePrefix: 'SR', keyPrefix: 'SRD1', legacy: [require('../licensing/sanrack-previous-public-key.json'), require('../licensing/sanrack-legacy-public-key.json')] },
   { output: 'sanpower-license-manager.html', key: 'sanpower-public-key.json', name: 'SAN Power Designer', version: '3.0.3', machinePrefix: 'SP', keyPrefix: 'SPD1', legacy: require('../licensing/sanpower-legacy-public-key.json') },
 ];
 for (const { output, key, ...product } of products) {
